@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kimi Work Personal Agent 交互原型、设计说明和操作视频。">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" href="./kimi.png">
+  <link rel="stylesheet" href="./submission.css">
+  <title>Kimi Work · Personal Agent 设计说明</title>
+</head>
+<body>
+  <main>
+    <header class="introduction">
+      <img src="./kimi.png" alt="" width="36" height="36">
+      <h1>Kimi Work <span>Personal Agent</span></h1>
+      <p>多个任务并行时，月之小 K 提醒用户处理需要判断的事项。用户给出决定后，任务沿原有上下文继续推进。</p>
+      <nav aria-label="交互原型">
+        <a class="primary" href="./pc/?replay=1">打开 PC 端 <span aria-hidden="true">↗</span></a>
+        <a href="./mobile/?replay=1">打开移动端 <span aria-hidden="true">↗</span></a>
+        <a href="./island/?replay=1">打开 MacBook 灵动岛 <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="specs">
+        <a href="https://chatgpt.com/space/page_c092138d367081919cbcb0a9d0bcbc0e">产品架构 PRD <span aria-hidden="true">↗</span></a>
+        <a href="https://chatgpt.com/space/page_41fca30694708191889284a45b8a667e">双端 UX Spec <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+    <section aria-labelledby="proactive">
+      <div class="section-copy">
+        <h2 id="proactive">一、首页主动推荐</h2>
+        <p>月之小 K 汇总跨项目的近期事项，并把可执行的建议放进对话。确认 GenUI 评测后，用户仍可在原对话查询 Data Agent 使用情况，评测完成时会收到结果。</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="./演示/01-proactive.jpg" aria-label="主动推荐到评测结果的操作录制" src="./演示/01-proactive.mp4"></video>
+        <figcaption>确认评测 → 查询使用情况 → 查看评测结果</figcaption>
+      </figure>
+    </section>
+    <section class="mobile-section" aria-labelledby="channel">
+      <div class="section-copy">
+        <h2 id="channel">二、频道协作</h2>
+        <p>频道保留原始文件、讨论和版本。以 Data Agent 月报为例，用户可打开第 4 页核对结论，把反馈发回原频道，再对照新版复阅。</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="./演示/02-channel.jpg" aria-label="移动端在频道审阅 Data Agent 月报的操作录制" src="./演示/02-channel.mp4"></video>
+        <figcaption>进入频道 → 反馈第 4 页 → 复阅新版</figcaption>
+      </figure>
+    </section>
+    <section aria-labelledby="island">
+      <div class="section-copy">
+        <h2 id="island">三、MacBook 灵动岛</h2>
+        <p>顶部折叠态提示待处理数量，展开后只呈现「待输入」和「待审阅」。点击事项进入对应的决策或文件，处理后返回可看到更新的待办。</p>
+      </div>
+      <figure>
+        <video controls playsinline preload="none" poster="./演示/03-island.jpg" aria-label="从 MacBook 灵动岛处理待办的操作录制" src="./演示/03-island.mp4"></video>
+        <figcaption>展开待办 → 提交决定 → 返回查看待办</figcaption>
+      </figure>
+    </section>
+    <footer>三个入口使用预置演示数据，每次刷新从初始状态开始。灵动岛为浏览器中的桌面交互原型。PRD 与 UX Spec 仍按原空间权限访问。</footer>
+  </main>
+</body>
+</html>

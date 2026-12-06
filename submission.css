@@ -1,0 +1,59 @@
+:root {
+  color: #15191d;
+  background: #fafaf8;
+  font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(1060px, calc(100% - 56px)); margin-inline: auto; }
+a { color: inherit; }
+a:focus-visible, video:focus-visible { outline: 2px solid #007cff; outline-offset: 4px; }
+
+.introduction { padding: 72px 0 44px; }
+.introduction img { display: block; margin-bottom: 20px; }
+h1, h2, p, figure { margin: 0; }
+h1 { font-size: clamp(36px, 5vw, 58px); letter-spacing: -.055em; line-height: 1.08; }
+h1 span { display: block; color: #405266; }
+.introduction p { max-width: 540px; margin-top: 22px; color: #4b5562; }
+.introduction nav, .specs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.introduction nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #d9dce0;
+  border-radius: 12px;
+  background: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+}
+.introduction nav a:hover { background: #edf3fa; }
+.introduction nav .primary { color: #fff; background: #15191d; border-color: #15191d; }
+.introduction nav .primary:hover { background: #2f3c49; }
+.specs { margin-top: 16px; gap: 18px; color: #4b5562; font-size: 14px; }
+.specs a { text-underline-offset: 3px; }
+
+section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 32px;
+  align-items: start;
+  padding: 36px 0;
+  border-block-start: 1px solid #dce0e4;
+}
+h2 { font-size: 23px; font-weight: 650; line-height: 1.35; }
+.section-copy p { margin-top: 10px; color: #4b5562; }
+figure { display: grid; gap: 8px; }
+video { display: block; aspect-ratio: 16 / 10; width: 100%; border: 1px solid #dce0e4; border-radius: 14px; background: #121a24; }
+.mobile-section video { aspect-ratio: 9 / 16; width: min(100%, 340px); background: #f3f4f6; }
+figcaption, footer { color: #4b5562; font-size: 13px; }
+footer { border-block-start: 1px solid #dce0e4; padding: 20px 0 42px; }
+
+@media (max-width: 680px) {
+  main { width: calc(100% - 36px); }
+  .introduction { padding: 48px 0 32px; }
+  section { grid-template-columns: 1fr; gap: 18px; padding: 26px 0; }
+}
