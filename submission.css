@@ -147,6 +147,7 @@ section[id], article[id] { scroll-margin-top: 72px; }
   gap: 18px clamp(24px, 5vw, 72px);
   margin-top: 22px;
 }
+.value-layout .case-copy > p + p { margin-top: 12px; }
 .diagram { background: var(--plate); border-radius: 16px; }
 .value-figure { display: grid; place-items: center; padding: 16px 24px; }
 .value-figure img { width: min(100%, 314px); height: auto; }
