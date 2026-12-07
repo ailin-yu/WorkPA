@@ -1,0 +1,1 @@
+import{f as r,j as s}from"./KimiBot-kYXnUwMo.js";import{DesktopApp as t}from"./DesktopApp-728d1aa8fb.js";import{u as p,a as n}from"./shell-28dfc4e654.js";import"./WorkSurface-8d74343f2e.js";import"./rotate-ccw-Dmpoatz9.js";function i(){const o=p(),e=n(o.replay);return s.jsx(t,{session:o,workspace:e})}r.createRoot(document.getElementById("root")).render(s.jsx(i,{}));
