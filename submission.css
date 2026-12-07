@@ -101,7 +101,6 @@ section[id], article[id] { scroll-margin-top: 72px; }
 }
 :is(.prototype-links, .case-docs) .preview-link { color: color-mix(in srgb, #007cff 80%, #002f5b); }
 :is(.prototype-links, .case-docs) .preview-link:is(:hover, :focus-visible) { color: #002f5b; }
-.event-flow .preview-link { margin-inline-start: .65em; }
 
 .case-outline {
   position: fixed;

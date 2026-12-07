@@ -233,7 +233,7 @@ stateDiagram-v2
 
 **手机用于随手交办和快速判断。** 底部是「对话」「待办」「产物」，项目从导航进入。提醒直达对应事项和版本。详情以单页呈现所需判断、关键依据和下一步，可确认、补充或评论 @PA，按原入口返回。跨设备接续以同一事项、请求和版本为准，草稿同步列入首轮实测。 [Duet 的工作入口](https://academy.claude.com/tutorials/use-claude-duet#5-keeping-track-of-your-work)
 
-[Kimi Work 双端与灵动岛原型](./index.html#prototype)
+[Kimi Work 双端原型](./index.html#prototype)
 
 ## 四、关键功能
 
