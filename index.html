@@ -6,7 +6,7 @@
   <meta name="description" content="Kimi Work 办公 PA 的设计说明，涵盖跨项目交接、灵动岛提醒、频道回复和产物审阅。">
   <meta name="theme-color" content="#fafafa">
   <link rel="icon" href="./kimi.png">
-  <link rel="stylesheet" href="./submission.css">
+  <link rel="stylesheet" href="./submission.css?v=5b03961e10">
   <title>Kimi Work · Personal Agent 设计说明</title>
 </head>
 <body id="top">
@@ -54,10 +54,12 @@
 
     <div class="case-content">
       <section class="case-section research" id="research" aria-label="调研">
-        <p class="case-copy">我核对了 X 上 145 位作者关于办公 Personal Agent 的 145 条公开原帖，另参考了 8 组中文办公案例。讨论里反复出现的是交办之后的困难。任务分散容易漏掉审批，接手时要重新找依据和版本，跨工具的答复也常需要人工带回原事项。公开样本以英文和编码场景为主。</p>
+        <p class="case-copy"><strong>随着长程、复杂任务增多，单向交互已难以支撑连续的办公协作，用户需要更主动、更贴合个人工作方式的</strong> Personal Agent。</p>
+        <p class="case-copy">我分析了 X 上 145 位作者关于办公 Personal Agent 的公开原帖。讨论里反复出现的困难，多发生在任务交办之后。任务分散在不同入口，审批容易漏掉。需要接手时，用户得重新找依据、核对版本。跨工具收到的答复，也常要手动带回原事项。</p>
+        <p class="case-copy">因此，我的设计<strong>聚焦人和 Agent 的协同&amp;组织间的协同</strong>，让用户把<strong>有限的注意力留给需要他们判断的事</strong>。</p>
         <nav class="case-docs" aria-label="设计文档">
-          <a class="preview-link" href="./prd.html" target="_blank" rel="noopener">PRD</a>
-          <a class="preview-link" href="./ux-spec.html" target="_blank" rel="noopener">UX Spec</a>
+          <a class="preview-link" href="./prd.html" target="_blank" rel="noopener">产品架构设计<span aria-hidden="true">↗</span></a>
+          <a class="preview-link" href="./ux-spec.html" target="_blank" rel="noopener">交互Spec<span aria-hidden="true">↗</span></a>
         </nav>
       </section>
 
@@ -102,33 +104,10 @@
         <section class="design-highlight" id="platform" aria-labelledby="platform-title">
           <div class="highlight-title"><span aria-hidden="true">01</span><h3 id="platform-title">从晨间交接接手跨项目事项</h3></div>
           <p class="case-copy">晨间交接把近期变化和需要本人处理的事项放在一起。以 GenUI 评测为例，用户核对卡片里的来源和模型，就能在对话中确认创建。需要查看其他项目时，PC 可在对话右侧打开「任务」或「产物」，手机从底栏的「任务」「资料」进入。两端在频道内都能切换当前频道和全局列表。</p>
-          <div class="comparison">
-            <figure>
-              <div class="diagram layout-pc" aria-hidden="true">
-                <div class="window">
-                  <div class="window-bar"><i></i><i></i><i></i></div>
-                  <div class="window-panes">
-                    <div><b>频道</b><i></i><i></i><i></i></div>
-                    <div><b>PA / 对话</b><i></i><i></i></div>
-                    <div class="pane-active"><b>任务 / 产物</b><i></i><i></i><i></i></div>
-                  </div>
-                </div>
-              </div>
-              <figcaption>PC 端 · 保留对话，在右侧打开任务或产物</figcaption>
-            </figure>
-            <figure>
-              <div class="diagram layout-phone" aria-hidden="true">
-                <div class="window handset"><b>频道对话</b><i></i><i></i><i></i><div>对话　任务　资料</div></div>
-                <span class="layout-arrow">→</span>
-                <div class="window handset handset-detail"><b>审阅 v1</b><i></i><i></i><i></i><div>回到原频道</div></div>
-              </div>
-              <figcaption>手机端 · 从任务打开对应版本，审阅后回到频道</figcaption>
-            </figure>
-          </div>
           <figure class="recording">
-            <video controls playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="proactive-recording-caption" poster="./演示/设计亮点/01-proactive.jpg?v=c74916205c">
-              <source src="./演示/设计亮点/01-proactive.mp4?v=c74916205c" type="video/mp4">
+            <video controls muted playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="proactive-recording-caption" poster="./演示/设计亮点/01-proactive.jpg?v=4ccd1b4e21">
+              <source src="./演示/设计亮点/01-proactive.mp4?v=427e3d6498" type="video/mp4">
             </video>
             <figcaption id="proactive-recording-caption">PC 端 · 确认评测后继续查询 Data Agent，评测结果回到原对话</figcaption>
           </figure>
@@ -137,27 +116,22 @@
         <section class="design-highlight" id="document-review" aria-labelledby="document-review-title">
           <div class="highlight-title"><span aria-hidden="true">02</span><h3 id="document-review-title">在待审阅文件里对照原文和评论</h3></div>
           <p class="case-copy">审阅时，用户需要知道意见针对哪段原文。在 PC 端，从右侧「任务」的「已完成待审阅」打开《AIDBS 预发问题清单》，再点工具栏的「查看全部评论」。文件定位并高亮被引用的文字，在旁边展开评论串。用户可以回复或 @月之小 K，也可点「下一条评论」跳到另一处。</p>
-          <figure class="review-example">
-            <img src="./演示/设计亮点/04-document-comments.png" width="1280" height="720" loading="lazy" decoding="async" alt="PC 端《AIDBS 预发问题清单》与 PA 对话并排。文件中高亮了复现步骤，旁边的评论浮层显示用户和月之小 K 围绕这段原文的讨论。">
-            <figcaption>PC 端 · 查看评论时，文件定位到被引用的复现步骤</figcaption>
+          <figure class="recording">
+            <video controls muted playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="document-review-recording-caption" poster="./演示/设计亮点/02-document-review.jpg?v=3671676226">
+              <source src="./演示/设计亮点/02-document-review.mp4?v=062af1df0c" type="video/mp4">
+            </video>
+            <figcaption id="document-review-recording-caption">PC 端 · 打开待审阅文件，查看评论并逐条定位原文</figcaption>
           </figure>
         </section>
 
         <section class="design-highlight" id="follow-up" aria-labelledby="follow-up-title">
           <div class="highlight-title"><span aria-hidden="true">03</span><h3 id="follow-up-title">从灵动岛打开需要本人处理的事项</h3></div>
           <p class="case-copy">普通进展汇总在 PA 对话里。需要本人确认方案或审阅交付时，设计将提醒放在屏幕顶部，减少对当前工作的打断。录屏演示了如何从提醒打开对应问询。</p>
-          <figure class="event-flow">
-            <ol aria-label="灵动岛提醒路径">
-              <li><span>研发发来问询</span><b>需要确认风险标签方案</b></li>
-              <li><span>灵动岛提醒</span><b>在「待输入」中显示问询</b></li>
-              <li><span>用户打开提醒</span><b>查看 Catalog 的两个方案</b></li>
-            </ol>
-            <figcaption>Catalog 风险标签问询</figcaption>
-          </figure>
           <figure class="recording">
-            <video controls playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="island-recording-caption" poster="./演示/设计亮点/03-island.jpg">
-              <source src="./演示/设计亮点/03-island.mp4" type="video/mp4">
+            <video controls muted playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="island-recording-caption" poster="./演示/设计亮点/03-island.jpg?v=dc6ad4fea4">
+              <source src="./演示/设计亮点/03-island.mp4?v=00b66c1915" type="video/mp4">
             </video>
             <figcaption id="island-recording-caption">MacBook · 灵动岛收到 Catalog 风险标签问询</figcaption>
           </figure>
@@ -166,25 +140,21 @@
         <section class="design-highlight" id="collaboration" aria-labelledby="collaboration-title">
           <div class="highlight-title"><span aria-hidden="true">04</span><h3 id="collaboration-title">在同一频道回复消息和复阅产物</h3></div>
           <div class="comparison">
-            <figure>
-              <div class="diagram collaboration-art">
-                <ol aria-label="频道代回复路径"><li>用户把问题交给 PA</li><li>PA 引用来源回复</li><li>回执可定位到消息</li></ol>
-              </div>
-              <figcaption><strong>频道代回复</strong>在 Data Agent 的「产物迭代」频道，用户把会话数的问题交给 PA 后，PA 引用使用看板回复。交办的问题若缺少归因依据，PA 会标为「待你处理」。用户可以从 PA 首页的回执回到原消息。</figcaption>
-            </figure>
-            <figure>
-              <div class="diagram collaboration-art">
-                <ol aria-label="产物审阅路径"><li>打开月报 v1</li><li>评论第 4 页并发送</li><li>对照原评论复阅 v2</li></ol>
-              </div>
-              <figcaption><strong>按页评论与版本复阅</strong>用户在月报 v1 的第 4 页写评论并发给风哥。原型在同一频道模拟收到修订后的 v2，用户可以对照原评论复阅。</figcaption>
-            </figure>
+            <div>
+              <h4>频道代回复</h4>
+              <p>在 Data Agent 的「产物迭代」频道，月之小 K 根据使用看板自动回复会话数。遇到缺少归因依据的问题，小 K 先说明已知情况，再将问题标为「待你处理」。首页与灵动岛的回执都能打开对应的频道消息。</p>
+            </div>
+            <div>
+              <h4>按页评论与版本复阅</h4>
+              <p>用户在月报 v1 的第 4 页写评论并发给风哥。原型在同一频道模拟收到修订后的 v2，用户可以对照原评论复阅。</p>
+            </div>
           </div>
-          <figure class="recording recording-phone">
-            <video controls playsinline preload="none" width="2160" height="4096"
-              aria-labelledby="collaboration-recording-caption" poster="./演示/设计亮点/02-channel-mockup-16s.jpg">
-              <source src="./演示/设计亮点/02-channel-mockup-16s.mp4" type="video/mp4">
+          <figure class="recording">
+            <video controls muted playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="collaboration-recording-caption" poster="./演示/设计亮点/04-channel-pc.jpg?v=d1c8e37b1a">
+              <source src="./演示/设计亮点/04-channel-pc.mp4?v=599e883ef5" type="video/mp4">
             </video>
-            <figcaption id="collaboration-recording-caption">手机端 · 评论月报第 4 页，在同一频道复阅 v2</figcaption>
+            <figcaption id="collaboration-recording-caption">PC 端 · 月之小 K 自动代回复，在同一频道评论月报并复阅 v2</figcaption>
           </figure>
         </section>
       </section>
@@ -239,6 +209,21 @@
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }));
+
+    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const visiblePortion = 0.35;
+      const playbackObserver = new IntersectionObserver(entries => {
+        for (const { target: video, intersectionRatio } of entries) {
+          if (intersectionRatio < visiblePortion) {
+            video.pause();
+            continue;
+          }
+          if (video.ended) video.currentTime = 0;
+          video.play().catch(() => {});
+        }
+      }, { threshold: visiblePortion });
+      document.querySelectorAll(".recording video").forEach(video => playbackObserver.observe(video));
+    }
 
     if (location.protocol === "file:") {
       document.querySelectorAll("[data-preview]").forEach(link => {
