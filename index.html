@@ -36,8 +36,8 @@
       <h1 lang="en">Kimi Work</h1>
       <p lang="en">Personal Agent</p>
       <nav class="prototype-links" aria-label="原型体验">
-        <a class="preview-link" href="./pc/?replay=1" data-preview="pc" target="_blank" rel="noopener">体验 PC 端<span aria-hidden="true">↗</span></a>
-        <a class="preview-link" href="./mobile/?replay=1" data-preview="mobile" target="_blank" rel="noopener">体验手机端<span aria-hidden="true">↗</span></a>
+        <a class="preview-link" href="./pc/?replay=1&amp;v=pc-BamdYPHk" data-preview="pc" target="_blank" rel="noopener">体验 PC 端<span aria-hidden="true">↗</span></a>
+        <a class="preview-link" href="./mobile/?replay=1&amp;v=mobile-BWIgM0oK" data-preview="mobile" target="_blank" rel="noopener">体验手机端<span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -45,9 +45,9 @@
       <div class="prototype-cover-art">
         <h2 id="prototype-title" lang="en">Designing for Attention</h2>
         <div class="prototype-gallery">
-          <img src="./封面/mobile-handoff.png" width="786" height="1712" alt="手机端的周一交接与 GenUI 评测确认卡片。">
-          <img class="prototype-cover-desktop" src="./封面/desktop-follow-up.png" width="2880" height="1800" alt="GenUI 评测进行中，PC 端的同一段 PA 对话里显示 Data Agent 11 月使用数据。" fetchpriority="high">
-          <img src="./封面/mobile-result.png" width="786" height="1712" alt="评测完成后，手机端在原对话收到结果和报告入口。">
+          <img src="./封面/mobile-handoff.png" srcset="./封面/mobile-handoff-320.png 320w, ./封面/mobile-handoff.png 786w" sizes="(max-width: 767px) 143px, 200px" decoding="async" width="786" height="1712" alt="手机端的周一交接与 GenUI 评测确认卡片。">
+          <img class="prototype-cover-desktop" src="./封面/desktop-follow-up.png" srcset="./封面/desktop-follow-up-640.png 640w, ./封面/desktop-follow-up-1280.png 1280w, ./封面/desktop-follow-up.png 2880w" sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1430px) 55vw, 760px" decoding="async" width="2880" height="1800" alt="GenUI 评测进行中，PC 端的同一段 PA 对话里显示 Data Agent 11 月使用数据。" fetchpriority="high">
+          <img src="./封面/mobile-result.png" srcset="./封面/mobile-result-320.png 320w, ./封面/mobile-result.png 786w" sizes="(max-width: 767px) 143px, 200px" decoding="async" width="786" height="1712" alt="评测完成后，手机端在原对话收到结果和报告入口。">
         </div>
       </div>
     </section>
@@ -94,7 +94,7 @@
             <p>PA 持续跟进项目目标，记下下一步和还在等什么，把日常进展汇入晨间交接，需要本人判断时再带着依据提醒。进展和成果都留在原事项里，用户回来就能看清做到哪一步、核对结果，接着往下做。</p>
           </div>
           <figure class="diagram value-figure">
-            <img src="./办公PA产品价值.svg" width="274" height="242" alt="个性化支撑主动性，低成本运行支撑持续跟进，两条路径共同持续交付用户价值。">
+            <img src="./办公PA产品价值.svg" loading="lazy" decoding="async" width="274" height="242" alt="个性化支撑主动性，低成本运行支撑持续跟进，两条路径共同持续交付用户价值。">
           </figure>
         </div>
       </section>
@@ -106,7 +106,7 @@
           <p class="case-copy">晨间交接把近期变化和需要本人处理的事项放在一起。以 GenUI 评测为例，用户核对卡片里的来源和模型，就能在对话中确认创建。需要查看其他项目时，PC 可在对话右侧打开「任务」或「产物」，手机从底栏的「任务」「资料」进入。两端在频道内都能切换当前频道和全局列表。</p>
           <figure class="recording">
             <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="proactive-recording-caption" poster="./演示/设计亮点/01-proactive.jpg?v=4ccd1b4e21">
+              aria-labelledby="proactive-recording-caption" data-poster="./演示/设计亮点/01-proactive.jpg?v=4ccd1b4e21">
               <source src="./演示/设计亮点/01-proactive.mp4?v=427e3d6498" type="video/mp4">
             </video>
             <figcaption id="proactive-recording-caption">PC 端 · 确认评测后继续查询 Data Agent，评测结果回到原对话</figcaption>
@@ -118,7 +118,7 @@
           <p class="case-copy">审阅时，用户需要知道意见针对哪段原文。在 PC 端，从右侧「任务」的「已完成待审阅」打开《AIDBS 预发问题清单》，再点工具栏的「查看全部评论」。文件定位并高亮被引用的文字，在旁边展开评论串。用户可以回复或 @月之小 K，也可点「下一条评论」跳到另一处。</p>
           <figure class="recording">
             <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="document-review-recording-caption" poster="./演示/设计亮点/02-document-review.jpg?v=3671676226">
+              aria-labelledby="document-review-recording-caption" data-poster="./演示/设计亮点/02-document-review.jpg?v=3671676226">
               <source src="./演示/设计亮点/02-document-review.mp4?v=062af1df0c" type="video/mp4">
             </video>
             <figcaption id="document-review-recording-caption">PC 端 · 打开待审阅文件，查看评论并逐条定位原文</figcaption>
@@ -130,7 +130,7 @@
           <p class="case-copy">普通进展汇总在 PA 对话里。需要本人确认方案或审阅交付时，设计将提醒放在屏幕顶部，减少对当前工作的打断。录屏演示了如何从提醒打开对应问询。</p>
           <figure class="recording">
             <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="island-recording-caption" poster="./演示/设计亮点/03-island.jpg?v=dc6ad4fea4">
+              aria-labelledby="island-recording-caption" data-poster="./演示/设计亮点/03-island.jpg?v=dc6ad4fea4">
               <source src="./演示/设计亮点/03-island.mp4?v=00b66c1915" type="video/mp4">
             </video>
             <figcaption id="island-recording-caption">MacBook · 灵动岛收到 Catalog 风险标签问询</figcaption>
@@ -151,7 +151,7 @@
           </div>
           <figure class="recording">
             <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="collaboration-recording-caption" poster="./演示/设计亮点/04-channel-pc.jpg?v=d6ebc4e2d1">
+              aria-labelledby="collaboration-recording-caption" data-poster="./演示/设计亮点/04-channel-pc.jpg?v=d6ebc4e2d1">
               <source src="./演示/设计亮点/04-channel-pc.mp4?v=de74a53f12" type="video/mp4">
             </video>
             <figcaption id="collaboration-recording-caption">PC 端 · 月之小 K 自动代回复，在同一频道评论月报并复阅 v2</figcaption>
@@ -210,19 +210,37 @@
       heading.focus({ preventScroll: true });
     }));
 
-    if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const visiblePortion = 0.35;
-      const playbackObserver = new IntersectionObserver(entries => {
-        for (const { target: video, intersectionRatio } of entries) {
-          if (intersectionRatio < visiblePortion) {
-            video.pause();
-            continue;
-          }
-          if (video.ended) video.currentTime = 0;
-          video.play().catch(() => {});
+    const recordings = [...document.querySelectorAll(".recording video")];
+    const loadPoster = video => {
+      if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
+    };
+    if ("IntersectionObserver" in window) {
+      const posterObserver = new IntersectionObserver(entries => {
+        for (const { target: video, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          loadPoster(video);
+          posterObserver.unobserve(video);
         }
-      }, { threshold: visiblePortion });
-      document.querySelectorAll(".recording video").forEach(video => playbackObserver.observe(video));
+      }, { rootMargin: "200px 0px" });
+      recordings.forEach(video => posterObserver.observe(video));
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const visiblePortion = 0.35;
+        const playbackObserver = new IntersectionObserver(entries => {
+          for (const { target: video, intersectionRatio } of entries) {
+            if (intersectionRatio < visiblePortion) {
+              video.pause();
+              continue;
+            }
+            loadPoster(video);
+            if (video.ended) video.currentTime = 0;
+            video.play().catch(() => {});
+          }
+        }, { threshold: visiblePortion });
+        recordings.forEach(video => playbackObserver.observe(video));
+      }
+    } else {
+      recordings.forEach(loadPoster);
     }
 
     if (location.protocol === "file:") {
