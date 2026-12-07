@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="12" viewBox="0 0 52 12">
+  <defs>
+    <linearGradient id="close" x2=".12" y2="1">
+      <stop stop-color="#ff504c"/>
+      <stop offset="1" stop-color="#ff9587"/>
+    </linearGradient>
+    <linearGradient id="minimize" x2=".12" y2="1">
+      <stop stop-color="#ffb515"/>
+      <stop offset="1" stop-color="#ffd76c"/>
+    </linearGradient>
+    <linearGradient id="zoom" x2=".12" y2="1">
+      <stop stop-color="#4cc624"/>
+      <stop offset="1" stop-color="#a2db72"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+    </linearGradient>
+  </defs>
+  <circle cx="6" cy="6" r="5.65" fill="url(#close)" stroke="#df4640" stroke-opacity=".68" stroke-width=".6"/>
+  <circle cx="26" cy="6" r="5.65" fill="url(#minimize)" stroke="#da981e" stroke-opacity=".74" stroke-width=".6"/>
+  <circle cx="46" cy="6" r="5.65" fill="url(#zoom)" stroke="#459a26" stroke-opacity=".7" stroke-width=".6"/>
+  <g fill="url(#glass)">
+    <ellipse cx="5.75" cy="2.55" rx="3.15" ry="1.35"/>
+    <ellipse cx="25.75" cy="2.55" rx="3.15" ry="1.35"/>
+    <ellipse cx="45.75" cy="2.55" rx="3.15" ry="1.35"/>
+  </g>
+</svg>

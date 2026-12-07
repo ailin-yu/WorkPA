@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12">
+  <defs>
+    <linearGradient id="facet" x1="1.4" y1="1.1" x2="9.3" y2="10.7" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#adb4d1"/>
+      <stop offset=".35" stop-color="#65719f"/>
+      <stop offset=".59" stop-color="#373f62"/>
+      <stop offset="1" stop-color="#252b49"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#facet)" fill-rule="evenodd" d="M5.24 1.36a1.1 1.1 0 0 1 1.52 0l3.88 3.88a1.1 1.1 0 0 1 0 1.52l-3.88 3.88a1.1 1.1 0 0 1-1.52 0L1.36 6.76a1.1 1.1 0 0 1 0-1.52l3.88-3.88Zm.54 2.91a.31.31 0 0 1 .44 0l1.51 1.51a.31.31 0 0 1 0 .44L6.22 7.73a.31.31 0 0 1-.44 0L4.27 6.22a.31.31 0 0 1 0-.44l1.51-1.51Z"/>
+</svg>
