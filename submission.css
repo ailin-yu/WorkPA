@@ -46,6 +46,7 @@ section {
 }
 h2 { font-size: 23px; font-weight: 650; line-height: 1.35; }
 .section-copy p { margin-top: 10px; color: #4b5562; }
+.mockup-credit { font-size: 13px; text-underline-offset: 3px; }
 figure { display: grid; gap: 8px; }
 video { display: block; aspect-ratio: 16 / 10; width: 100%; border: 1px solid #dce0e4; border-radius: 14px; background: #121a24; }
 .mobile-section video { aspect-ratio: 9 / 16; width: min(100%, 340px); background: #f3f4f6; }

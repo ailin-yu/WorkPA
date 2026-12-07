@@ -20,8 +20,10 @@
 
 ## 三、MacBook 灵动岛
 
-顶部折叠态提示待处理数量，展开后只呈现「待输入」和「待审阅」。点击事项进入对应的决策或文件，处理后返回可看到更新的待办。
+点击 MacBook 屏幕顶部的待办条，它会原位变宽并向下延伸，只展示「待输入」和「待审阅」。打开事项处理后，返回即可看到更新的数量。
 
 [观看操作视频 · 从灵动岛处理任务](演示/03-island.mp4)
+
+[MacBook Pro 16 样机来源](https://www.figma.com/design/57H71ZbPHhnIiVW5CypUzg/Free-MacBook-Pro-16-Mockups--Community-?node-id=6-134)
 
 三个入口使用预置演示数据，每次刷新从初始状态开始。灵动岛为浏览器中的桌面交互原型。PRD 与 UX Spec 仍按原空间权限访问。
