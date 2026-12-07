@@ -3,60 +3,255 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Kimi Work Personal Agent 交互原型、设计说明和操作视频。">
-  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Kimi Work 办公 PA 的设计说明，涵盖跨项目交接、灵动岛提醒、频道回复和产物审阅。">
+  <meta name="theme-color" content="#fafafa">
   <link rel="icon" href="./kimi.png">
   <link rel="stylesheet" href="./submission.css">
   <title>Kimi Work · Personal Agent 设计说明</title>
 </head>
-<body>
+<body id="top">
+  <header class="case-topbar">
+    <a class="case-breadcrumb" href="#top">Kimi Work <span aria-hidden="true">/</span> 设计说明</a>
+  </header>
+  <details class="case-outline" id="case-outline">
+    <summary aria-label="本页目录">
+      <span class="case-outline-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </summary>
+    <nav aria-label="案例章节">
+      <a href="#prototype" aria-current="location">封面与原型</a>
+      <a href="#research">研究洞察</a>
+      <a href="#strategy">设计挑战</a>
+      <a href="#value">办公 PA 的产品价值</a>
+      <a href="#highlights">设计亮点</a>
+      <ul>
+        <li><a href="#platform">晨间交接与跨项目任务</a></li>
+        <li><a href="#document-review">文件审阅与原文评论</a></li>
+        <li><a href="#follow-up">从灵动岛打开待办</a></li>
+        <li><a href="#collaboration">频道回复与版本审阅</a></li>
+      </ul>
+    </nav>
+  </details>
   <main>
-    <header class="introduction">
-      <img src="./kimi.png" alt="" width="36" height="36">
-      <h1>Kimi Work <span>Personal Agent</span></h1>
-      <p>多个任务并行时，月之小 K 提醒用户处理需要判断的事项。用户给出决定后，任务沿原有上下文继续推进。</p>
-      <nav aria-label="交互原型">
-        <a class="primary" href="./pc/?replay=1">打开 PC 端 <span aria-hidden="true">↗</span></a>
-        <a href="./mobile/?replay=1">打开移动端 <span aria-hidden="true">↗</span></a>
-        <a href="./island/?replay=1">打开 MacBook 灵动岛 <span aria-hidden="true">↗</span></a>
+    <header class="case-heading">
+      <h1 lang="en">Kimi Work</h1>
+      <p lang="en">Personal Agent</p>
+      <nav class="prototype-links" aria-label="原型体验">
+        <a class="preview-link" href="./pc/?replay=1" data-preview="pc" target="_blank" rel="noopener">体验 PC 端<span aria-hidden="true">↗</span></a>
+        <a class="preview-link" href="./mobile/?replay=1" data-preview="mobile" target="_blank" rel="noopener">体验手机端<span aria-hidden="true">↗</span></a>
       </nav>
-      <div class="specs">
-        <a href="https://chatgpt.com/space/page_c092138d367081919cbcb0a9d0bcbc0e">产品架构 PRD <span aria-hidden="true">↗</span></a>
-        <a href="https://chatgpt.com/space/page_41fca30694708191889284a45b8a667e">双端 UX Spec <span aria-hidden="true">↗</span></a>
-      </div>
     </header>
-    <section aria-labelledby="proactive">
-      <div class="section-copy">
-        <h2 id="proactive">一、首页主动推荐</h2>
-        <p>月之小 K 汇总跨项目的近期事项，并把可执行的建议放进对话。确认 GenUI 评测后，用户仍可在原对话查询 Data Agent 使用情况，评测完成时会收到结果。</p>
+
+    <section class="prototype-cover" id="prototype" aria-labelledby="prototype-title">
+      <div class="prototype-cover-art">
+        <h2 id="prototype-title" lang="en">Designing for Attention</h2>
+        <div class="prototype-gallery">
+          <img src="./封面/mobile-handoff.png" width="786" height="1712" alt="手机端的周一交接与 GenUI 评测确认卡片。">
+          <img class="prototype-cover-desktop" src="./封面/desktop-follow-up.png" width="2880" height="1800" alt="GenUI 评测进行中，PC 端的同一段 PA 对话里显示 Data Agent 11 月使用数据。" fetchpriority="high">
+          <img src="./封面/mobile-result.png" width="786" height="1712" alt="评测完成后，手机端在原对话收到结果和报告入口。">
+        </div>
       </div>
-      <figure>
-        <video controls playsinline preload="metadata" poster="./演示/01-proactive.jpg" aria-label="主动推荐到评测结果的操作录制" src="./演示/01-proactive.mp4"></video>
-        <figcaption>确认评测 → 查询使用情况 → 查看评测结果</figcaption>
-      </figure>
     </section>
-    <section class="mobile-section" aria-labelledby="channel">
-      <div class="section-copy">
-        <h2 id="channel">二、频道协作</h2>
-        <p>频道保留原始文件、讨论和版本。以 Data Agent 月报为例，用户可打开第 4 页核对结论，把反馈发回原频道，再对照新版复阅。</p>
-      </div>
-      <figure>
-        <video controls playsinline preload="metadata" poster="./演示/02-channel.jpg" aria-label="移动端在频道审阅 Data Agent 月报的操作录制" src="./演示/02-channel.mp4"></video>
-        <figcaption>进入频道 → 反馈第 4 页 → 复阅新版</figcaption>
-      </figure>
-    </section>
-    <section aria-labelledby="island">
-      <div class="section-copy">
-        <h2 id="island">三、MacBook 灵动岛</h2>
-        <p>有新事项待确认时，MacBook 灵动岛自动展开。默认显示「待输入」和两条「待审阅」，点 More 查看其余审阅。</p>
-        <p class="mockup-credit"><a href="https://www.figma.com/design/57H71ZbPHhnIiVW5CypUzg/Free-MacBook-Pro-16-Mockups--Community-?node-id=6-134">MacBook Pro 16 样机来源</a></p>
-      </div>
-      <figure>
-        <video controls playsinline preload="metadata" poster="./演示/03-island.jpg" aria-label="从 MacBook 灵动岛处理待办的操作录制" src="./演示/03-island.mp4"></video>
-        <figcaption>收到确认请求 → 自动展开 → 提交决定</figcaption>
-      </figure>
-    </section>
-    <footer>三个入口使用预置演示数据，每次刷新从初始状态开始。灵动岛为浏览器中的桌面交互原型。PRD 与 UX Spec 仍按原空间权限访问。</footer>
+
+    <div class="case-content">
+      <section class="case-section research" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">研究洞察</h2>
+        <p class="case-copy">我核对了 X 上 145 位作者关于办公 Personal Agent 的 145 条公开原帖，另参考了 8 组中文办公案例。讨论里反复出现的是交办之后的困难。任务分散容易漏掉审批，接手时要重新找依据和版本，跨工具的答复也常需要人工带回原事项。公开样本以英文和编码场景为主。</p>
+        <nav class="case-docs" aria-label="本地设计文档">
+          <a class="preview-link" href="./prd.html">PRD</a>
+          <a class="preview-link" href="./ux-spec.html">UX Spec</a>
+        </nav>
+      </section>
+
+      <section class="case-section strategy" id="strategy" aria-labelledby="strategy-title">
+        <h2 id="strategy-title" lang="en">Design Challenges</h2>
+        <div class="strategy-grid">
+          <article id="personalization">
+            <div class="strategy-title"><span aria-hidden="true">01</span><h3>多项任务争夺注意力</h3></div>
+            <figure class="strategy-figure" data-figure="pa-conversation" role="img" aria-label="三张并排的对话卡片分别代表不同任务。"></figure>
+            <p>任务分给多个 Agent 后，用户要逐个查看哪些还在执行、哪些等自己回答。切去做别的事，可能回到原会话才发现任务已经停在审批。</p>
+          </article>
+
+          <article id="proactive">
+            <div class="strategy-title"><span aria-hidden="true">02</span><h3>看到提醒，还要重找依据</h3></div>
+            <figure class="strategy-figure" data-figure="morning-brief" role="img" aria-label="叠放的卡片代表等待查看的工作更新与材料。"></figure>
+            <p>当 Agent 发来审批或验收提醒，用户还要找原问题、翻材料、核对交付版本。即使判断本身很快，重新了解来龙去脉也会打断当前的工作。</p>
+          </article>
+
+          <article id="low-cost">
+            <div class="strategy-title"><span aria-hidden="true">03</span><h3>长期目标容易在交接中模糊</h3></div>
+            <figure class="strategy-figure" data-figure="project-follow-up" role="img" aria-label="一条轨道上的三个里程碑代表跨周期的工作。"></figure>
+            <p>项目跨周时，决定、依赖和产物散在多条对话。单项任务即使做完，用户仍要重新核对它解决了什么、哪些条件尚未满足，以及下一步怎样推进原来的目标。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section" id="value" aria-labelledby="value-title">
+        <h2 id="value-title">办公 PA 的产品价值</h2>
+        <div class="value-layout">
+          <p class="case-copy">我把普通进展收进晨间交接。需要本人确认方案或审阅时，PA 在对话或灵动岛给出问题、依据和处理入口。持续跟进则由答复、新版本或约定时间触发，进度和结果写回原事项，用户下次接手时可以沿着同一条记录继续。</p>
+          <figure class="diagram value-figure">
+            <img src="./办公PA产品价值.svg" width="274" height="242" alt="个性化支撑主动性，低成本运行支撑持续跟进，两条路径共同持续交付用户价值。">
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section highlights" id="highlights" aria-labelledby="highlights-title">
+        <h2 id="highlights-title" lang="en">Design Highlights</h2>
+        <section class="design-highlight" id="platform" aria-labelledby="platform-title">
+          <div class="highlight-title"><span aria-hidden="true">01</span><h3 id="platform-title">从晨间交接接手跨项目事项</h3></div>
+          <p class="case-copy">晨间交接把近期变化和需要本人处理的事项放在一起。以 GenUI 评测为例，用户核对卡片里的来源和模型，就能在对话中确认创建。需要查看其他项目时，PC 可在对话右侧打开「任务」或「产物」，手机从底栏的「任务」「资料」进入。两端在频道内都能切换当前频道和全局列表。</p>
+          <div class="comparison">
+            <figure>
+              <div class="diagram layout-pc" aria-hidden="true">
+                <div class="window">
+                  <div class="window-bar"><i></i><i></i><i></i></div>
+                  <div class="window-panes">
+                    <div><b>频道</b><i></i><i></i><i></i></div>
+                    <div><b>PA / 对话</b><i></i><i></i></div>
+                    <div class="pane-active"><b>任务 / 产物</b><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>PC 端 · 保留对话，在右侧打开任务或产物</figcaption>
+            </figure>
+            <figure>
+              <div class="diagram layout-phone" aria-hidden="true">
+                <div class="window handset"><b>频道对话</b><i></i><i></i><i></i><div>对话　任务　资料</div></div>
+                <span class="layout-arrow">→</span>
+                <div class="window handset handset-detail"><b>审阅 v1</b><i></i><i></i><i></i><div>回到原频道</div></div>
+              </div>
+              <figcaption>手机端 · 从任务打开对应版本，审阅后回到频道</figcaption>
+            </figure>
+          </div>
+          <figure class="recording">
+            <video controls playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="proactive-recording-caption" poster="./演示/设计亮点/01-proactive.jpg?v=c74916205c">
+              <source src="./演示/设计亮点/01-proactive.mp4?v=c74916205c" type="video/mp4">
+            </video>
+            <figcaption id="proactive-recording-caption">PC 端 · 确认评测后继续查询 Data Agent，评测结果回到原对话</figcaption>
+          </figure>
+        </section>
+
+        <section class="design-highlight" id="document-review" aria-labelledby="document-review-title">
+          <div class="highlight-title"><span aria-hidden="true">02</span><h3 id="document-review-title">在待审阅文件里对照原文和评论</h3></div>
+          <p class="case-copy">审阅时，用户需要知道意见针对哪段原文。在 PC 端，从右侧「任务」的「已完成待审阅」打开《AIDBS 预发问题清单》，再点工具栏的「查看全部评论」。文件定位并高亮被引用的文字，在旁边展开评论串。用户可以回复或 @月之小 K，也可点「下一条评论」跳到另一处。</p>
+          <figure class="review-example">
+            <img src="./演示/设计亮点/04-document-comments.png" width="1280" height="720" loading="lazy" decoding="async" alt="PC 端《AIDBS 预发问题清单》与 PA 对话并排。文件中高亮了复现步骤，旁边的评论浮层显示用户和月之小 K 围绕这段原文的讨论。">
+            <figcaption>PC 端 · 查看评论时，文件定位到被引用的复现步骤</figcaption>
+          </figure>
+        </section>
+
+        <section class="design-highlight" id="follow-up" aria-labelledby="follow-up-title">
+          <div class="highlight-title"><span aria-hidden="true">03</span><h3 id="follow-up-title">从灵动岛打开需要本人处理的事项</h3></div>
+          <p class="case-copy">普通进展汇总在 PA 对话里。需要本人确认方案或审阅交付时，设计将提醒放在屏幕顶部，减少对当前工作的打断。浏览器原型演示从提醒打开对应问询或材料。</p>
+          <figure class="event-flow">
+            <ol aria-label="灵动岛提醒路径">
+              <li><span>研发发来问询</span><b>需要确认风险标签方案</b></li>
+              <li><span>灵动岛提醒</span><b>在「待输入」中显示问询</b></li>
+              <li><span>用户打开提醒</span><b>查看 Catalog 的两个方案</b></li>
+            </ol>
+            <figcaption>Catalog 风险标签问询 <a class="preview-link" href="./island/?replay=1" data-preview="island">体验灵动岛原型</a></figcaption>
+          </figure>
+          <figure class="recording">
+            <video controls playsinline preload="none" width="1920" height="1200"
+              aria-labelledby="island-recording-caption" poster="./演示/设计亮点/03-island.jpg">
+              <source src="./演示/设计亮点/03-island.mp4" type="video/mp4">
+            </video>
+            <figcaption id="island-recording-caption">MacBook · 灵动岛收到 Catalog 风险标签问询</figcaption>
+          </figure>
+        </section>
+
+        <section class="design-highlight" id="collaboration" aria-labelledby="collaboration-title">
+          <div class="highlight-title"><span aria-hidden="true">04</span><h3 id="collaboration-title">在同一频道回复消息和复阅产物</h3></div>
+          <div class="comparison">
+            <figure>
+              <div class="diagram collaboration-art">
+                <ol aria-label="频道代回复路径"><li>用户把问题交给 PA</li><li>PA 引用来源回复</li><li>回执可定位到消息</li></ol>
+              </div>
+              <figcaption><strong>频道代回复</strong>在 Data Agent 的「产物迭代」频道，用户把会话数的问题交给 PA 后，PA 引用使用看板回复。交办的问题若缺少归因依据，PA 会标为「待你处理」。首页与灵动岛的回执都能打开对应的频道消息。</figcaption>
+            </figure>
+            <figure>
+              <div class="diagram collaboration-art">
+                <ol aria-label="产物审阅路径"><li>打开月报 v1</li><li>评论第 4 页并发送</li><li>对照原评论复阅 v2</li></ol>
+              </div>
+              <figcaption><strong>按页评论与版本复阅</strong>用户在月报 v1 的第 4 页写评论并发给风哥。原型在同一频道模拟收到修订后的 v2，用户可以对照原评论复阅。</figcaption>
+            </figure>
+          </div>
+          <figure class="recording recording-phone">
+            <video controls playsinline preload="none" width="2160" height="4096"
+              aria-labelledby="collaboration-recording-caption" poster="./演示/设计亮点/02-channel-mockup-16s.jpg">
+              <source src="./演示/设计亮点/02-channel-mockup-16s.mp4" type="video/mp4">
+            </video>
+            <figcaption id="collaboration-recording-caption">手机端 · 评论月报第 4 页，在同一频道复阅 v2</figcaption>
+          </figure>
+        </section>
+      </section>
+
+      <footer class="case-footer">
+        <p>原型用演示数据和预设事件呈现评测、频道回复与版本修订。</p>
+      </footer>
+    </div>
   </main>
+  <script>
+    const outline = document.getElementById("case-outline");
+    const outlineTrigger = outline.querySelector("summary");
+    const outlineLinks = [...outline.querySelectorAll("a")];
+    const outlineSections = outlineLinks.map(link => document.querySelector(link.hash));
+    const ticks = outline.querySelectorAll("i");
+    let outlineFrame;
+
+    function updateOutline() {
+      const active = outlineSections.findLastIndex(section => section.getBoundingClientRect().top <= 92);
+      const current = Math.max(0, active);
+      outlineLinks.forEach((link, index) => {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      ticks.forEach((tick, index) => { tick.dataset.active = String(index === Math.min(current, ticks.length - 1)); });
+      outlineFrame = undefined;
+    }
+
+    updateOutline();
+    addEventListener("scroll", () => { outlineFrame ??= requestAnimationFrame(updateOutline); }, { passive: true });
+    addEventListener("resize", updateOutline);
+    let openedByHover = false;
+    outline.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" && !outline.open) {
+        outline.open = true;
+        openedByHover = true;
+      }
+    });
+    outlineTrigger.addEventListener("click", event => {
+      if (event.detail && openedByHover && outline.open) event.preventDefault();
+      openedByHover = false;
+    });
+    outline.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && !outline.contains(document.activeElement)) outline.open = false;
+    });
+    document.addEventListener("pointerdown", event => { if (!outline.contains(event.target)) outline.open = false; });
+    outline.addEventListener("keydown", event => {
+      if (event.key === "Escape" && outline.open) {
+        outline.open = false;
+        outlineTrigger.focus();
+      }
+    });
+    outlineLinks.forEach((link, index) => link.addEventListener("click", () => {
+      outline.open = false;
+      const heading = outlineSections[index].querySelector("h2, h3") || outlineSections[index];
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }));
+
+    if (location.protocol === "file:") {
+      document.querySelectorAll("[data-preview]").forEach(link => {
+        link.href = new URL(link.getAttribute("href").replace("../", ""), "https://ailin-yu.github.io/WorkPA/").href;
+      });
+    }
+  </script>
+  <script src="./插图/kernel.js" defer></script>
+  <script src="./插图/mount.js" defer></script>
+  <script src="./插图/pa-conversation.js" defer></script>
+  <script src="./插图/morning-brief.js" defer></script>
+  <script src="./插图/project-follow-up.js" defer></script>
 </body>
 </html>

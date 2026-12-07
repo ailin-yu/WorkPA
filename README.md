@@ -1,10 +1,12 @@
 # Kimi Work · Personal Agent 设计说明
 
+[查看设计说明](https://ailin-yu.github.io/WorkPA/)
+
 [PC 端](https://ailin-yu.github.io/WorkPA/pc/?replay=1) · [移动端](https://ailin-yu.github.io/WorkPA/mobile/?replay=1) · [MacBook 灵动岛](https://ailin-yu.github.io/WorkPA/island/?replay=1)
 
 多个任务并行时，月之小 K 提醒用户处理需要判断的事项。用户给出决定后，任务沿原有上下文继续推进。
 
-[产品架构 PRD](https://chatgpt.com/space/page_c092138d367081919cbcb0a9d0bcbc0e) · [双端 UX Spec](https://chatgpt.com/space/page_41fca30694708191889284a45b8a667e)
+[产品架构 PRD](https://ailin-yu.github.io/WorkPA/prd.html) · [双端 UX Spec](https://ailin-yu.github.io/WorkPA/ux-spec.html)
 
 ## 一、首页主动推荐
 
@@ -26,4 +28,4 @@
 
 [MacBook Pro 16 样机来源](https://www.figma.com/design/57H71ZbPHhnIiVW5CypUzg/Free-MacBook-Pro-16-Mockups--Community-?node-id=6-134)
 
-三个入口使用预置演示数据，每次刷新从初始状态开始。灵动岛为浏览器中的桌面交互原型。PRD 与 UX Spec 仍按原空间权限访问。
+三个入口使用预置演示数据，每次刷新从初始状态开始。灵动岛为浏览器中的桌面交互原型。公开的设计说明包含 PRD 和 UX Spec。
