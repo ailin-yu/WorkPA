@@ -45,6 +45,7 @@ section[id], article[id] { scroll-margin-top: 72px; }
   width: min(1200px, calc(100% - clamp(44px, 16.67vw, 240px)));
   margin-inline: auto;
 }
+.case-content { padding-block-end: 48px; }
 .case-heading {
   display: flex;
   align-items: baseline;
@@ -217,7 +218,6 @@ section[id], article[id] { scroll-margin-top: 72px; }
 .recording-phone { width: min(100%, 420px); margin-inline: auto; }
 .recording-phone video { border: 0; border-radius: 0; background: #fff; }
 .recording figcaption, .review-example figcaption { margin-top: 8px; }
-.case-footer { margin-top: clamp(48px, 8vw, 104px); padding: 16px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
 @media (min-width: 768px) and (max-height: 760px) {
   .case-heading { margin-top: 18px; }
@@ -245,7 +245,6 @@ section[id], article[id] { scroll-margin-top: 72px; }
   .value-figure { padding-inline: 12px; }
   .strategy-title { display: flex; align-items: baseline; gap: 12px; }
   .strategy-title h3 { font-size: 23px; }
-  .case-footer { font-size: 13px; }
   .case-copy, .strategy-grid p, figcaption { font-size: 16px; }
 }
 @media (max-width: 450px) {
