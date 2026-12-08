@@ -1,4 +1,4 @@
-@import "./color-tokens.css?v=af6e35a304";
+@import "./color-tokens.css?v=b0bd19a507";
 
 :root {
   --background: var(--color-surface);
@@ -6,7 +6,7 @@
   --body: var(--color-text-secondary);
   --muted: var(--color-text-tertiary);
   --faint: var(--color-text-tertiary);
-  --line: var(--color-line-strong);
+  --line: var(--color-line);
   --plate: var(--color-surface);
   --paper: var(--color-paper);
   --accent: var(--color-brand);
