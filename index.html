@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="case-page">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Kimi Work 办公 PA 的设计说明，涵盖跨项目交接、灵动岛提醒、频道回复和产物审阅。">
-  <meta name="theme-color" content="#fafafa">
-  <link rel="icon" href="./kimi.png">
-  <link rel="stylesheet" href="./submission.css?v=5b0c6dc8d6">
+  <meta name="description" content="Kimi Work 办公 PA 的设计说明，涵盖跨项目交接、长期目标跟踪、问询处理、灵动岛提醒和频道协作。">
+  <meta name="theme-color">
+  <link rel="icon" href="./kimi.png?v=2ca32663e7">
+  <link rel="stylesheet" href="./design-case.css?v=15255c7b40">
+  <link rel="stylesheet" href="./演示/PA状态/states.css?v=54d6fcf357">
   <title>Kimi Work · Personal Agent 设计说明</title>
 </head>
 <body id="top">
@@ -24,10 +25,21 @@
       <a href="#value">办公 PA 的产品价值</a>
       <a href="#highlights">设计亮点</a>
       <ul>
-        <li><a href="#platform">晨间交接与跨项目任务</a></li>
-        <li><a href="#document-review">文件审阅与原文评论</a></li>
-        <li><a href="#follow-up">从灵动岛打开待办</a></li>
-        <li><a href="#collaboration">频道回复与版本审阅</a></li>
+        <li>
+          <a href="#human-agent-collaboration">人和 Agent 的协同</a>
+          <ul>
+            <li><a href="#pa-workflow">主动服务</a></li>
+            <li><a href="#platform">跨项目进展与待办</a></li>
+            <li><a href="#follow-up">灵动岛按需提醒</a></li>
+            <li><a href="#document-review">在原文旁问 PA</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#team-collaboration">组织间的协同</a>
+          <ul>
+            <li><a href="#collaboration">频道内回复与改稿</a></li>
+          </ul>
+        </li>
       </ul>
     </nav>
   </details>
@@ -43,11 +55,11 @@
 
     <section class="prototype-cover" id="prototype" aria-labelledby="prototype-title">
       <div class="prototype-cover-art">
-        <h2 id="prototype-title" lang="en">Designing for Attention</h2>
+        <h2 id="prototype-title" lang="en">Attention is all you need</h2>
         <div class="prototype-gallery">
-          <img src="./封面/mobile-handoff.png" srcset="./封面/mobile-handoff-320.png 320w, ./封面/mobile-handoff.png 786w" sizes="(max-width: 767px) 143px, 200px" decoding="async" width="786" height="1712" alt="手机端的周一交接与 GenUI 评测确认卡片。">
-          <img class="prototype-cover-desktop" src="./封面/desktop-follow-up.png" srcset="./封面/desktop-follow-up-640.png 640w, ./封面/desktop-follow-up-1280.png 1280w, ./封面/desktop-follow-up.png 2880w" sizes="(max-width: 767px) calc(100vw - 64px), (max-width: 1430px) 55vw, 760px" decoding="async" width="2880" height="1800" alt="GenUI 评测进行中，PC 端的同一段 PA 对话里显示 Data Agent 11 月使用数据。" fetchpriority="high">
-          <img src="./封面/mobile-result.png" srcset="./封面/mobile-result-320.png 320w, ./封面/mobile-result.png 786w" sizes="(max-width: 767px) 143px, 200px" decoding="async" width="786" height="1712" alt="评测完成后，手机端在原对话收到结果和报告入口。">
+          <a class="prototype-shot" href="./封面/mobile-usage-isolated-live.png?v=674ba2b14c" data-screenshot-title="手机端 Data Agent 使用图表" aria-label="放大查看：手机端 Data Agent 使用图表" aria-haspopup="dialog" aria-controls="screenshot-viewer"><img src="./封面/mobile-usage-isolated-live.png?v=674ba2b14c" srcset="./封面/mobile-usage-isolated-live-320.png?v=2f6565c6a7 320w, ./封面/mobile-usage-isolated-live.png?v=674ba2b14c 786w" sizes="(max-width: 767px) 286px, 400px" decoding="async" width="786" height="1564" alt="当前真实手机界面：Data Agent 11 月使用图表与分析，不含样机外框。"></a>
+          <a class="prototype-shot prototype-cover-desktop" href="./封面/desktop-morning-live.png?v=48373f0a77" data-screenshot-title="PC 端早安提醒与评测确认" aria-label="放大查看：PC 端早安提醒与评测确认" aria-haspopup="dialog" aria-controls="screenshot-viewer"><img class="prototype-cover-desktop" src="./封面/desktop-morning-live.png?v=48373f0a77" srcset="./封面/desktop-morning-live-640.png?v=3728c50cc6 640w, ./封面/desktop-morning-live-1280.png?v=28cf02b6fd 1280w, ./封面/desktop-morning-live.png?v=48373f0a77 2880w" sizes="(max-width: 767px) calc(200vw - 128px), (max-width: 1430px) 110vw, 1520px" decoding="async" width="2880" height="1800" alt="当前真实 PC 界面：周一早安提醒与创建 GenUI 评测任务确认卡片。" fetchpriority="high"></a>
+          <a class="prototype-shot" href="./封面/mobile-tasks-compact-live.png?v=cd6a7a8d8b" data-screenshot-title="手机端任务列表" aria-label="放大查看：手机端任务列表" aria-haspopup="dialog" aria-controls="screenshot-viewer"><img src="./封面/mobile-tasks-compact-live.png?v=cd6a7a8d8b" srcset="./封面/mobile-tasks-compact-live-320.png?v=85359c1071 320w, ./封面/mobile-tasks-compact-live.png?v=cd6a7a8d8b 786w" sizes="(max-width: 767px) 286px, 400px" decoding="async" width="786" height="1564" alt="当前真实手机界面：底部选中任务 Tab，查看当前待处理与待审阅任务，不含样机外框。"></a>
         </div>
       </div>
     </section>
@@ -55,11 +67,11 @@
     <div class="case-content">
       <section class="case-section research" id="research" aria-label="调研">
         <p class="case-copy"><strong>随着长程、复杂任务增多，单向交互已难以支撑连续的办公协作，用户需要更主动、更贴合个人工作方式的</strong> Personal Agent。</p>
-        <p class="case-copy">我分析了 X 上 145 位作者关于办公 Personal Agent 的公开原帖。讨论里反复出现的困难，多发生在任务交办之后。任务分散在不同入口，审批容易漏掉。需要接手时，用户得重新找依据、核对版本。跨工具收到的答复，也常要手动带回原事项。</p>
+        <p class="case-copy">我分析了 X 上约 145 位作者关于办公 Agent 的公开帖，也参考了 8 组中文办公案例。反复出现的困难多发生在交办之后。用户仍得四处查进度、找依据、把收到的答复带回原事项。</p>
         <p class="case-copy">因此，我的设计<strong>聚焦人和 Agent 的协同&amp;组织间的协同</strong>，让用户把<strong>有限的注意力留给需要他们判断的事</strong>。</p>
         <nav class="case-docs" aria-label="设计文档">
           <a class="preview-link" href="./prd.html" target="_blank" rel="noopener">产品架构设计<span aria-hidden="true">↗</span></a>
-          <a class="preview-link" href="./ux-spec.html" target="_blank" rel="noopener">交互Spec<span aria-hidden="true">↗</span></a>
+          <a class="preview-link" href="./ux-spec.html" target="_blank" rel="noopener">交互 Spec<span aria-hidden="true">↗</span></a>
         </nav>
       </section>
 
@@ -69,19 +81,19 @@
           <article id="personalization">
             <div class="strategy-title"><span aria-hidden="true">01</span><h3>多项任务争夺注意力</h3></div>
             <figure class="strategy-figure" data-figure="pa-conversation" role="img" aria-label="三张并排的对话卡片分别代表不同任务。"></figure>
-            <p>任务分给多个 Agent 后，用户要逐个查看哪些还在执行、哪些等自己回答。切去做别的事，可能回到原会话才发现任务已经停在审批。</p>
+            <p>任务分在不同会话里，用户得逐个查看，才知道哪件在跑、哪件在等自己确认。</p>
           </article>
 
           <article id="proactive">
             <div class="strategy-title"><span aria-hidden="true">02</span><h3>看到提醒，还要重找依据</h3></div>
             <figure class="strategy-figure" data-figure="morning-brief" role="img" aria-label="叠放的卡片代表等待查看的工作更新与材料。"></figure>
-            <p>当 Agent 发来审批或验收提醒，用户还要找原问题、翻材料、核对交付版本。即使判断本身很快，重新了解来龙去脉也会打断当前的工作。</p>
+            <p>收到审批或验收提醒后，用户还要翻出原问题、材料和对应版本，才能作判断。</p>
           </article>
 
           <article id="low-cost">
             <div class="strategy-title"><span aria-hidden="true">03</span><h3>长期目标容易在交接中模糊</h3></div>
             <figure class="strategy-figure" data-figure="project-follow-up" role="img" aria-label="一条轨道上的三个里程碑代表跨周期的工作。"></figure>
-            <p>项目跨周时，决定、依赖和产物散在多条对话。单项任务即使做完，用户仍要重新核对它解决了什么、哪些条件尚未满足，以及下一步怎样推进原来的目标。</p>
+            <p>项目跨周后，决定和依赖散在多条对话里。单项任务做完，用户还得重新梳理哪些依赖卡着下一步。</p>
           </article>
         </div>
       </section>
@@ -90,92 +102,199 @@
         <h2 id="value-title">办公 PA 的产品价值</h2>
         <div class="value-layout">
           <div class="case-copy">
-            <p>用户可以像跟同事聊天一样，在同一个对话里随手转发消息、分享材料或补一句背景。PA 接住上下文，把信息关联到项目，负责整理和跟进任务。用户分享得越多，PA 就越懂他的工作和偏好、帮得越准，用户也越愿意继续分享。</p>
-            <p>PA 持续跟进项目目标，记下下一步和还在等什么，把日常进展汇入晨间交接，需要本人判断时再带着依据提醒。进展和成果都留在原事项里，用户回来就能看清做到哪一步、核对结果，接着往下做。</p>
+            <p>用户像和同事聊天一样随手分享消息或材料，PA 把信息接回原项目，整理并跟进任务。用户分享得越多，PA 越懂他的工作和偏好，帮得越准，他也越愿意继续分享。</p>
+            <p>PA 按项目变化和约定节点检查进展，需要分析时再调用模型。日常进展汇入晨间交接，决定和产物留在原事项里，用户回来就知道从哪继续。</p>
           </div>
           <figure class="diagram value-figure">
-            <img src="./办公PA产品价值.svg" loading="lazy" decoding="async" width="274" height="242" alt="个性化支撑主动性，低成本运行支撑持续跟进，两条路径共同持续交付用户价值。">
+            <img src="./办公PA产品价值.svg?v=b6f8c9a1cb" loading="lazy" decoding="async" width="274" height="242" alt="个性化支撑主动性，低成本运行支撑持续跟进，两条路径共同持续交付用户价值。">
           </figure>
         </div>
       </section>
 
       <section class="case-section highlights" id="highlights" aria-labelledby="highlights-title">
         <h2 id="highlights-title" lang="en">Design Highlights</h2>
-        <section class="design-highlight" id="platform" aria-labelledby="platform-title">
-          <div class="highlight-title"><span aria-hidden="true">01</span><h3 id="platform-title">从晨间交接接手跨项目事项</h3></div>
-          <p class="case-copy">晨间交接把近期变化和需要本人处理的事项放在一起。以 GenUI 评测为例，用户核对卡片里的来源和模型，就能在对话中确认创建。需要查看其他项目时，PC 可在对话右侧打开「任务」或「产物」，手机从底栏的「任务」「资料」进入。两端在频道内都能切换当前频道和全局列表。</p>
-          <figure class="recording">
-            <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="proactive-recording-caption" data-poster="./演示/设计亮点/01-proactive.jpg?v=4ccd1b4e21">
-              <source src="./演示/设计亮点/01-proactive.mp4?v=427e3d6498" type="video/mp4">
-            </video>
-            <figcaption id="proactive-recording-caption">PC 端 · 确认评测后继续查询 Data Agent，评测结果回到原对话</figcaption>
-          </figure>
-        </section>
-
-        <section class="design-highlight" id="document-review" aria-labelledby="document-review-title">
-          <div class="highlight-title"><span aria-hidden="true">02</span><h3 id="document-review-title">在待审阅文件里对照原文和评论</h3></div>
-          <p class="case-copy">审阅时，用户需要知道意见针对哪段原文。在 PC 端，从右侧「任务」的「待审阅」打开《AIDBS 预发问题清单》，再点工具栏的「查看全部评论」。文件定位并高亮被引用的文字，在旁边展开评论串。用户可以回复或 @月之小 K，也可点「下一条评论」跳到另一处。</p>
-          <figure class="recording">
-            <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="document-review-recording-caption" data-poster="./演示/设计亮点/02-document-review.jpg?v=3671676226">
-              <source src="./演示/设计亮点/02-document-review.mp4?v=062af1df0c" type="video/mp4">
-            </video>
-            <figcaption id="document-review-recording-caption">PC 端 · 打开待审阅文件，查看评论并逐条定位原文</figcaption>
-          </figure>
-        </section>
-
-        <section class="design-highlight" id="follow-up" aria-labelledby="follow-up-title">
-          <div class="highlight-title"><span aria-hidden="true">03</span><h3 id="follow-up-title">从灵动岛打开需要本人处理的事项</h3></div>
-          <p class="case-copy">普通进展汇总在 PA 对话里。需要本人确认方案或审阅交付时，设计将提醒放在屏幕顶部，减少对当前工作的打断。录屏演示了如何从提醒打开对应问询。</p>
-          <figure class="recording">
-            <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="island-recording-caption" data-poster="./演示/设计亮点/03-island.jpg?v=dc6ad4fea4">
-              <source src="./演示/设计亮点/03-island.mp4?v=00b66c1915" type="video/mp4">
-            </video>
-            <figcaption id="island-recording-caption">MacBook · 灵动岛收到 Catalog 风险标签问询</figcaption>
-          </figure>
-        </section>
-
-        <section class="design-highlight" id="collaboration" aria-labelledby="collaboration-title">
-          <div class="highlight-title"><span aria-hidden="true">04</span><h3 id="collaboration-title">在同一频道回复消息和复阅产物</h3></div>
-          <div class="comparison">
-            <div>
-              <h4>频道代回复</h4>
-              <p>在 Data Agent 的「产物迭代」频道，月之小 K 根据使用看板自动回复会话数。遇到缺少归因依据的问题，小 K 先说明已知情况，再将问题标为「待你处理」。灵动岛的回执可以打开对应的频道消息。</p>
+        <section class="highlight-group" id="human-agent-collaboration" aria-labelledby="human-agent-collaboration-title">
+          <h3 id="human-agent-collaboration-title">人和 Agent 的协同</h3>
+          <section class="design-highlight" id="pa-workflow" aria-labelledby="pa-workflow-title">
+            <div class="highlight-copy">
+              <div class="highlight-title"><span aria-hidden="true">01</span><h4 id="pa-workflow-title">主动服务</h4></div>
+              <p class="case-copy">周一开始工作时，用户常要翻回上周的消息，才能想起各个项目做到哪、今天先推进什么。</p>
+              <p class="case-copy">我把主动服务放在周一早上的交接里，让 PA 用持续跟进项目时积累的工作上下文，帮用户更快接上上周的进度。</p>
             </div>
             <div>
-              <h4>按页评论与版本复阅</h4>
-              <p>用户从晨间交接直接打开月报 v1 的第 4 页，写评论并发给风哥。v2 回到同一频道，用户在新版里就能查看原意见。复阅完成后，是否把结论发给项目组的问询会继续留在待办，直到用户回复。</p>
+              <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/01-proactive.jpg?v=17b2cc346b" src="./演示/设计亮点/01-proactive.mp4?v=02449eee35" aria-label="主动服务：创建 GenUI 评测、收到结果并打开报告"></video>
+              <div class="pa-motion-states" role="group" aria-label="Personal Agent 状态动效"></div>
             </div>
-          </div>
-          <figure class="recording">
-            <video controls muted playsinline preload="none" width="1920" height="1200"
-              aria-labelledby="collaboration-recording-caption" data-poster="./演示/设计亮点/04-channel-pc.jpg?v=d6ebc4e2d1">
-              <source src="./演示/设计亮点/04-channel-pc.mp4?v=de74a53f12" type="video/mp4">
-            </video>
-            <figcaption id="collaboration-recording-caption">PC 端 · 月之小 K 自动代回复，在同一频道评论月报并复阅 v2</figcaption>
-          </figure>
+          </section>
+
+          <section class="design-highlight" id="platform" aria-labelledby="platform-title">
+            <div class="highlight-copy">
+              <div class="highlight-title"><span aria-hidden="true">02</span><h4 id="platform-title">跨项目进展与待办</h4></div>
+              <p class="case-copy">几个项目同时推进时，要逐个翻会话，才知道哪些事在等自己处理。</p>
+              <p class="case-copy">我把任务和产物放到对话旁的全局面板。用户留在当前对话就能看到各项目的待办，再对照项目目标、近期重点和下次检查时间，判断先做哪件。</p>
+            </div>
+            <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/01-project-tracking.jpg?v=728cbc1fee" src="./演示/设计亮点/01-project-tracking.mp4?v=4632394453" aria-label="从晨间交接打开全局任务，查看 GenUI 的项目目标和关联事项"></video>
+            <div class="highlight-copy">
+              <p class="case-copy">在手机上，用户常常只有一点时间确认手头的事。我把任务和资料固定在底栏，省去找入口的时间。</p>
+              <p class="case-copy">在频道里先看本频道的资料，要找其他项目的产物时再切到全局。</p>
+            </div>
+            <div class="comparison mobile-recording-pair">
+              <figure class="phone-recording">
+                <div class="phone-recording-device">
+                  <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/platform-mobile-tracking.jpg?v=27ea4cb80c" src="./演示/设计亮点/platform-mobile-tracking.mp4?v=57c18fa14d" aria-label="从手机底栏打开任务，在跟踪中查看 GenUI 目标、下次检查和关联事项"></video>
+                  <img class="phone-recording-frame" src="./assets/mobile/iphone-16-pro-black-titanium.png?v=fc75b1ffba" alt="" width="1350" height="2760" loading="lazy" decoding="async">
+                </div>
+                <button class="phone-recording-fullscreen" type="button" aria-label="全屏查看手机样机" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                    <path class="fullscreen-exit-icon" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+                  </svg>
+                </button>
+              </figure>
+              <figure class="phone-recording">
+                <div class="phone-recording-device">
+                  <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/platform-mobile-artifacts.jpg?v=6f4fe335e2" src="./演示/设计亮点/platform-mobile-artifacts.mp4?v=7929d012f9" aria-label="从全局资料列表打开 Workshop 交付报告，向下查看演练流程和试跑结果"></video>
+                  <img class="phone-recording-frame" src="./assets/mobile/iphone-16-pro-black-titanium.png?v=fc75b1ffba" alt="" width="1350" height="2760" loading="lazy" decoding="async">
+                </div>
+                <button class="phone-recording-fullscreen" type="button" aria-label="全屏查看手机样机" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                    <path class="fullscreen-exit-icon" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+                  </svg>
+                </button>
+              </figure>
+            </div>
+          </section>
+
+          <section class="design-highlight" id="follow-up" aria-labelledby="follow-up-title">
+            <div class="highlight-copy">
+              <div class="highlight-title"><span aria-hidden="true">03</span><h4 id="follow-up-title">灵动岛按需提醒</h4></div>
+              <p class="case-copy">我把灵动岛的提醒留给需要用户拍板或审阅的事。忙别的工作时，用户也能先看一眼要处理什么，再决定什么时候接手。</p>
+              <p class="case-copy">点开提醒就能回到原问题或材料，接着处理。</p>
+            </div>
+            <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/03-island.jpg?v=417165f587" src="./演示/设计亮点/03-island.mp4?v=22d7e67044" aria-label="从灵动岛打开 Catalog 的原问题和方案卡片"></video>
+          </section>
+
+          <section class="design-highlight" id="document-review" aria-labelledby="document-review-title">
+            <div class="highlight-copy">
+              <div class="highlight-title"><span aria-hidden="true">04</span><h4 id="document-review-title">在原文旁问 PA</h4></div>
+              <p class="case-copy">同一个产物反复修改时，每轮的意见、PA 的回复和修改结果都留在同一个评论串里。下次打开，顺着原文就能看清为什么改、改过什么。</p>
+              <p class="case-copy">产物的修改讨论留在右侧，左侧主对话可以照常继续。</p>
+            </div>
+            <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/02-document-review.jpg?v=0cbc5c7a94" src="./演示/设计亮点/02-document-review.mp4?v=8cad8e9098" aria-label="切换评论，查看对应原文和 PA 的回复"></video>
+          </section>
+        </section>
+
+        <section class="highlight-group" id="team-collaboration" aria-labelledby="team-collaboration-title">
+          <h3 id="team-collaboration-title">组织间的协同</h3>
+          <section class="design-highlight" id="collaboration" aria-labelledby="collaboration-title">
+            <div class="highlight-copy">
+              <div class="highlight-title"><span aria-hidden="true">05</span><h4 id="collaboration-title">频道内回复与改稿</h4></div>
+              <p class="case-copy">我把成员和资料来源放在频道里，讨论有疑问时，可以在原频道找人、查依据。</p>
+              <div class="highlight-points">
+                <div>
+                  <h5>频道里的回复分工</h5>
+                  <p>会话数可以从看板核实，小 K 代答并附上来源。增长原因怎么写、要不要发给项目组，由用户确认。</p>
+                </div>
+                <div>
+                  <h5>按章节批注与复阅</h5>
+                  <p>用户在 HTML 报告 v1 的「报表订阅」一节批注，写下「@风哥」请他补充统计口径。v2 发回同一频道，打开就能对照原意见。</p>
+                </div>
+              </div>
+            </div>
+            <video class="case-recording" controls muted playsinline preload="none" poster="./演示/设计亮点/04-channel-pc.jpg?v=a7dedcd6cf" src="./演示/设计亮点/04-channel-pc.mp4?v=791c9b616d" aria-label="在 HTML 报告的报表订阅章节批注并 @风哥，收到 v2 后对照原意见"></video>
+          </section>
         </section>
       </section>
     </div>
   </main>
+  <dialog class="screenshot-viewer" id="screenshot-viewer" aria-label="截图预览">
+    <button type="button" data-screenshot-close autofocus aria-label="关闭截图预览">×</button>
+    <div class="screenshot-viewer-stage"><img alt=""></div>
+  </dialog>
+  <script src="./screenshot-viewer.js?v=50ed37a8c9" defer></script>
   <script>
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const manuallyPaused = new WeakSet();
+    const pausedOnScroll = new WeakSet();
+    const visibleVideos = new IntersectionObserver(entries => {
+      for (const { target: video, intersectionRatio } of entries) {
+        if (document.fullscreenElement?.contains(video)) continue;
+        if (intersectionRatio >= 0.5) {
+          if (!reducedMotion.matches && video.paused && !video.ended && !manuallyPaused.has(video)) {
+            video.play().catch(() => {});
+          }
+        } else if (!video.paused) {
+          pausedOnScroll.add(video);
+          video.pause();
+        }
+      }
+    }, { threshold: 0.5 });
+    const pointerCanHover = matchMedia('(hover: hover) and (pointer: fine)');
+    document.querySelectorAll('.case-recording').forEach(video => {
+      if (pointerCanHover.matches) {
+        video.tabIndex = 0;
+        video.controls = video.matches(':hover');
+        video.addEventListener('pointerenter', () => { video.controls = true; });
+        video.addEventListener('pointerleave', event => {
+          if (event.pointerType !== 'touch') video.controls = video.matches(':focus-visible');
+        });
+        video.addEventListener('focus', () => { video.controls = true; });
+        video.addEventListener('blur', () => { video.controls = video.matches(':hover'); });
+      }
+      video.addEventListener('play', () => manuallyPaused.delete(video));
+      video.addEventListener('pause', () => {
+        if (!pausedOnScroll.delete(video) && !video.ended) manuallyPaused.add(video);
+      });
+      visibleVideos.observe(video);
+    });
+
+    if (document.fullscreenEnabled) {
+      document.querySelectorAll('.phone-recording').forEach(recording => {
+        const video = recording.querySelector('video');
+        const toggle = recording.querySelector('.phone-recording-fullscreen');
+        video.setAttribute('controlslist', 'nofullscreen');
+        toggle.hidden = false;
+        toggle.addEventListener('click', () => {
+          const operation = document.fullscreenElement === recording
+            ? document.exitFullscreen()
+            : recording.requestFullscreen();
+          operation.catch(() => {});
+        });
+        recording.addEventListener('fullscreenchange', () => {
+          const fullscreen = document.fullscreenElement === recording;
+          toggle.setAttribute('aria-label', fullscreen ? '退出全屏' : '全屏查看手机样机');
+          if (!fullscreen && document.activeElement === document.body) toggle.focus({preventScroll: true});
+        });
+      });
+    }
+
+    const statePreviews = document.querySelector('.pa-motion-states');
+    const loadStatePreviews = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      import('./演示/PA状态/states.js?v=1bb51352cd');
+    }, { rootMargin: '240px' });
+    loadStatePreviews.observe(statePreviews);
+
     const outline = document.getElementById("case-outline");
     const outlineTrigger = outline.querySelector("summary");
     const outlineLinks = [...outline.querySelectorAll("a")];
     const outlineSections = outlineLinks.map(link => document.querySelector(link.hash));
+    const chapterIndices = [...outline.querySelectorAll("nav > a")].map(link => outlineLinks.indexOf(link));
     const ticks = outline.querySelectorAll("i");
     let outlineFrame;
 
     function updateOutline() {
       const active = outlineSections.findLastIndex(section => section.getBoundingClientRect().top <= 92);
       const current = Math.max(0, active);
+      const chapter = chapterIndices.findLastIndex(index => index <= current);
       outlineLinks.forEach((link, index) => {
         if (index === current) link.setAttribute("aria-current", "location");
         else link.removeAttribute("aria-current");
       });
-      ticks.forEach((tick, index) => { tick.dataset.active = String(index === Math.min(current, ticks.length - 1)); });
+      ticks.forEach((tick, index) => { tick.dataset.active = String(index === chapter); });
       outlineFrame = undefined;
     }
 
@@ -205,43 +324,10 @@
     });
     outlineLinks.forEach((link, index) => link.addEventListener("click", () => {
       outline.open = false;
-      const heading = outlineSections[index].querySelector("h2, h3") || outlineSections[index];
+      const heading = outlineSections[index].querySelector("h2, h3, h4") || outlineSections[index];
       heading.tabIndex = -1;
       heading.focus({ preventScroll: true });
     }));
-
-    const recordings = [...document.querySelectorAll(".recording video")];
-    const loadPoster = video => {
-      if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
-    };
-    if ("IntersectionObserver" in window) {
-      const posterObserver = new IntersectionObserver(entries => {
-        for (const { target: video, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          loadPoster(video);
-          posterObserver.unobserve(video);
-        }
-      }, { rootMargin: "200px 0px" });
-      recordings.forEach(video => posterObserver.observe(video));
-
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const visiblePortion = 0.35;
-        const playbackObserver = new IntersectionObserver(entries => {
-          for (const { target: video, intersectionRatio } of entries) {
-            if (intersectionRatio < visiblePortion) {
-              video.pause();
-              continue;
-            }
-            loadPoster(video);
-            if (video.ended) video.currentTime = 0;
-            video.play().catch(() => {});
-          }
-        }, { threshold: visiblePortion });
-        recordings.forEach(video => playbackObserver.observe(video));
-      }
-    } else {
-      recordings.forEach(loadPoster);
-    }
 
     if (location.protocol === "file:") {
       document.querySelectorAll("[data-preview]").forEach(link => {
@@ -250,9 +336,9 @@
     }
   </script>
   <script src="./插图/kernel.js?v=d2dd11aaf4" defer></script>
-  <script src="./插图/mount.js" defer></script>
-  <script src="./插图/pa-conversation.js" defer></script>
-  <script src="./插图/morning-brief.js" defer></script>
-  <script src="./插图/project-follow-up.js" defer></script>
+  <script src="./插图/mount.js?v=82a7be7dfd" defer></script>
+  <script src="./插图/pa-conversation.js?v=23f0055e39" defer></script>
+  <script src="./插图/morning-brief.js?v=a03508273b" defer></script>
+  <script src="./插图/project-follow-up.js?v=deba52a923" defer></script>
 </body>
 </html>
