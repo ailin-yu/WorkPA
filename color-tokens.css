@@ -1,0 +1,32 @@
+:root {
+  /* Shared palette for the prototype and the standalone submission. */
+  --color-paper-rgb: 255 255 255;
+  --color-black-rgb: 0 0 0;
+  --color-ink-rgb: 17 25 45;
+  --color-brand-rgb: 0 124 255;
+  --color-brand-deep-rgb: 0 47 91;
+  --color-line-rgb: 225 228 230;
+  --color-paper: rgb(var(--color-paper-rgb));
+  --color-black: rgb(var(--color-black-rgb));
+  --color-ink: rgb(var(--color-ink-rgb));
+  --color-brand: rgb(var(--color-brand-rgb));
+  --color-brand-deep: rgb(var(--color-brand-deep-rgb));
+  --color-brand-ice: #A0DAF7;
+  --color-surface: #F3F6F8;
+  --color-surface-subtle: color-mix(in srgb, var(--color-paper) 79%, var(--color-surface));
+  --color-line: rgb(var(--color-line-rgb));
+  --color-line-strong: #D1D4D6;
+  --color-text-secondary: #50607A;
+  --color-text-tertiary: #7C889C;
+  --color-navigation-selected: oklch(0.926 0.004 236.499);
+  /* Shared functional colors. */
+  --color-warning: hsl(21.37 66.97% 78.63%);
+  --color-warning-background: hsl(34.62 100% 94.9%);
+  --color-warning-foreground: hsl(15.28 74.65% 27.84%);
+  --color-success: #00844D;
+  --color-danger: #AE302B;
+  --color-message-mine: #EBF5FF;
+
+  /* Elevation and materials. Channels are kept separate from effect opacity. */
+
+}
