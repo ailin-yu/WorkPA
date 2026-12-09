@@ -1,0 +1,1 @@
+function r(t){t.preventDefault()}function i(t,e){t.key!=="Enter"||t.nativeEvent.isComposing||t.nativeEvent.keyCode===229||t.currentTarget instanceof HTMLTextAreaElement&&(!(t.metaKey||t.ctrlKey)||t.shiftKey)||(t.preventDefault(),t.repeat||e())}export{r as p,i as s};
